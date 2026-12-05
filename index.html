@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Грантовое портфолио — Виктория Шелли</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --surface-2: #f0f2f6;
+    --text: #18202c;
+    --muted: #5a6577;
+    --border: #dde2ea;
+    --accent: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --ok: #15803d;
+    --ok-bg: #dcfce7;
+    --warn: #b45309;
+    --warn-bg: #fef3c7;
+    --neutral: #475569;
+    --neutral-bg: #e2e8f0;
+    --shadow: 0 2px 10px rgba(24, 32, 44, 0.05);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding: 20px;
+  }
+  .container { max-width: 1240px; margin: 0 auto; }
+  header {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 24px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+  .title-block h1 { font-size: 22px; font-weight: 700; color: var(--text); }
+  .title-block p { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+  .header-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .lang-switch {
+    display: inline-flex;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 3px;
+  }
+  .lang-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 12.5px;
+    padding: 6px 11px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .lang-btn.active { background: var(--surface); color: var(--accent); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .action-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 13px;
+    border-radius: 9px;
+    cursor: pointer;
+  }
+  .action-btn:hover { background: var(--surface-2); }
+  .action-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .action-btn.primary:hover { opacity: 0.92; }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+  }
+  .kpi-label { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+  .kpi-value { font-size: 22px; font-weight: 700; margin-top: 6px; color: var(--text); }
+  .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  .filters-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    display: grid;
+    grid-template-columns: 2fr repeat(3, 1fr) auto;
+    gap: 10px;
+    margin-bottom: 18px;
+    align-items: center;
+  }
+  @media (max-width: 900px) {
+    .filters-bar { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    .filters-bar { grid-template-columns: 1fr; }
+  }
+  input[type="search"], select {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13.5px;
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  .view-toggle { display: inline-flex; gap: 6px; }
+  .view-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .view-btn.active { background: var(--accent-soft); color: var(--accent); border-color: #bfdbfe; }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .case-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .case-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .case-num { font-size: 12px; font-weight: 700; color: var(--accent); }
+  .badge {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .badge-ok { background: var(--ok-bg); color: var(--ok); }
+  .badge-warn { background: var(--warn-bg); color: var(--warn); }
+  .badge-neutral { background: var(--neutral-bg); color: var(--neutral); }
+  .case-title { font-size: 15.5px; font-weight: 700; color: var(--text); margin-top: 4px; }
+  .case-meta { font-size: 12.5px; color: var(--muted); }
+  .case-desc { font-size: 13px; color: var(--text); }
+  .case-foot {
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+  .link-btn {
+    border: none;
+    background: transparent;
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 12.5px;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+
+  .table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow-x: auto;
+    box-shadow: var(--shadow);
+    margin-bottom: 24px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 11px 13px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  th { background: var(--surface-2); font-weight: 700; color: var(--text); position: sticky; top: 0; }
+  tr:hover td { background: #fafbfd; }
+
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    z-index: 50;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--surface);
+    border-radius: 14px;
+    max-width: 680px;
+    width: 100%;
+    max-height: 86vh;
+    overflow-y: auto;
+    padding: 22px 24px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+  }
+  .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+  .modal-close { border: none; background: var(--surface-2); width: 32px; height: 32px; border-radius: 8px; font-size: 18px; cursor: pointer; }
+  .modal-row { margin-top: 10px; font-size: 13.5px; }
+  .modal-row strong { display: block; font-size: 12px; color: var(--muted); text-transform: uppercase; margin-bottom: 2px; }
+
+  footer {
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--muted);
+    padding: 10px 0 24px;
+  }
+  @media print {
+    .header-controls, .filters-bar, .view-toggle, .link-btn { display: none !important; }
+    body { background: #fff; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="title-block">
+      <h1 id="t-title">Грантовое портфолио — Виктория Шелли</h1>
+      <p id="t-subtitle">25 проектов, грантов, программ поддержки и фандрайзинговых кампаний (2019–2026) · Роль: Автор и разработчик заявки</p>
+    </div>
+    <div class="header-controls">
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button class="lang-btn active" data-lang="ru">RU</button>
+        <button class="lang-btn" data-lang="fr">FR</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
+      <button class="action-btn" id="btn-csv">CSV</button>
+      <button class="action-btn primary" id="btn-print">PDF / Печать</button>
+    </div>
+  </header>
+
+  <section class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label" id="k-total-label">Всего проектов в портфолио</div>
+      <div class="kpi-value" id="k-total-val">25</div>
+      <div class="kpi-sub" id="k-total-sub">Россия и Тунис (2019–2026)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label" id="k-won-label">Привлечённое финансирование</div>
+      <div class="kpi-value" id="k-won-val">44 549 325 ₽</div>
+      <div class="kpi-sub" id="k-won-sub">Курсы: 1 TND = 25 ₽ · 1 EUR = 95 ₽</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label" id="k-funded-label">Поддержано / реализовано</div>
+      <div class="kpi-value" id="k-funded-val">21 / 25 (84%)</div>
+      <div class="kpi-sub" id="k-funded-sub">16 денежных + 5 неденежных/статусов</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label" id="k-role-label">Основная роль</div>
+      <div class="kpi-value" id="k-role-val">Автор заявки</div>
+      <div class="kpi-sub" id="k-role-sub">Концепция, логика, бюджет, отчётность</div>
+    </div>
+  </section>
+
+  <section class="filters-bar">
+    <input type="search" id="search-input" placeholder="Поиск по названию, конкурсу, показателям...">
+    <select id="filter-status"></select>
+    <select id="filter-country"></select>
+    <select id="filter-sector"></select>
+    <div class="view-toggle">
+      <button class="view-btn active" id="view-cards">Карточки</button>
+      <button class="view-btn" id="view-table">Таблица</button>
+    </div>
+  </section>
+
+  <main id="cards-view" class="cards-grid"></main>
+  <section id="table-view" class="table-wrap" style="display:none;">
+    <table>
+      <thead><tr id="table-head"></tr></thead>
+      <tbody id="table-body"></tbody>
+    </table>
+  </section>
+
+  <div class="modal-backdrop" id="modal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <div class="case-num" id="m-num"></div>
+          <h2 class="case-title" id="m-title"></h2>
+        </div>
+        <button class="modal-close" id="m-close" aria-label="Close">&times;</button>
+      </div>
+      <div id="m-body"></div>
+    </div>
+  </div>
+
+  <footer id="t-footer">Грантовое портфолио Виктории Шелли · Подготовлено для резюме и презентации опыта (без персональных данных третьих лиц)</footer>
+</div>
+
+<script>
+const CASES = [
+  {
+    n: 1, year: "2026", country: "RU", sector: "social", status: "draft", wonRub: 0,
+    ru: {
+      title: "Котошеф: Азбука заботы",
+      contest: "Фонд президентских грантов (заявка в разработке)",
+      role: "Автор и разработчик заявки",
+      metrics: "Пилотный охват: 5–10 детских домов в Москве и МО; проведено исследование актуальности.",
+      requested: "1 000 000 руб.",
+      won: "В разработке",
+      desc: "Просветительская игровая программа по бережному отношению к животным для воспитанников детских домов и ЦССВ на базе платформы «Котошеф» Фонда «В Будущее!»."
+    },
+    fr: {
+      title: "Kotochef : L'Abécédaire du soin",
+      contest: "Fonds présidentiel des subventions (dossier en préparation)",
+      role: "Auteur et concepteur de la demande",
+      metrics: "Pilote : 5 à 10 foyers d'accueil à Moscou et région ; enquête préalable réalisée.",
+      requested: "1 000 000 RUB",
+      won: "En préparation",
+      desc: "Programme ludique et éducatif sur le respect des animaux pour les enfants de foyers d'accueil, développé sur la plateforme Kotochef de la Fondation « Vers l'Avenir ! »."
+    },
+    en: {
+      title: "Kotoshef: ABC of Care",
+      contest: "Presidential Grants Foundation (draft in progress)",
+      role: "Proposal Author & Developer",
+      metrics: "Pilot reach: 5–10 children's homes in Moscow & Moscow region; baseline survey completed.",
+      requested: "1,000,000 RUB",
+      won: "In progress",
+      desc: "Educational game program on humane animal care for children in care facilities, built on the Kotoshef platform of the Into the Future! Foundation."
+    }
+  },
+  {
+    n: 2, year: "2025", country: "RU", sector: "culture", status: "not_funded", wonRub: 0,
+    ru: {
+      title: "Хранители Мудрости (сохранение священного наследия)",
+      contest: "Президентский фонд культурных инициатив (ПФКИ-25-2)",
+      role: "Автор и разработчик заявки",
+      metrics: "1 000 комплектов атрибутики, 30 обученных ремесленников, 10 соглашений с монастырями, PR-охват 60 000 чел.",
+      requested: "3 650 000 руб.",
+      won: "Не поддержан (финалист без финансирования)",
+      desc: "Проект по сохранению буддийского наследия в регионах России: возрождение традиционных ремёсел, изготовление канонической атрибутики, выставки и мастер-классы."
+    },
+    fr: {
+      title: "Gardiens de la Sagesse (patrimoine sacré)",
+      contest: "Fonds présidentiel pour les initiatives culturelles (PFKI-25-2)",
+      role: "Auteur et concepteur de la demande",
+      metrics: "1 000 ensembles d'attributs, 30 artisans formés, 10 accords avec des monastères, portée RP de 60 000 pers.",
+      requested: "3 650 000 RUB",
+      won: "Non financé (finaliste sans dotation)",
+      desc: "Valorisation du patrimoine bouddhiste en Russie : artisanat traditionnel, confection d'attributs rituels, expositions et ateliers."
+    },
+    en: {
+      title: "Keepers of Wisdom (Sacred Heritage Preservation)",
+      contest: "Presidential Fund for Cultural Initiatives (PFKI-25-2)",
+      role: "Proposal Author & Developer",
+      metrics: "1,000 ritual sets, 30 artisans trained, 10 monastery agreements, 60,000 PR reach.",
+      requested: "3,650,000 RUB",
+      won: "Not funded (finalist without grant)",
+      desc: "Preserving Buddhist cultural heritage across Russian regions through traditional crafts, ceremonial items, exhibitions, and workshops."
+    }
+  },
+  {
+    n: 3, year: "2026", country: "TN", sector: "agritech", status: "approved_other", wonRub: 0,
+    ru: {
+      title: "Нахул Биотек (Сфакс, Тунис) — Стартап-акт и ЕБРР",
+      contest: "Стартап-акт Туниса и программы поддержки МСБ ЕБРР",
+      role: "Автор и разработчик заявки",
+      metrics: "Анализ 8 программ ЕБРР, 13 барьеров, двухэтапный бюджет 3 640 350 руб. (145 614 динар), план на 36 мес.",
+      requested: "3 640 350 руб. (145 614 динар)",
+      won: "Присвоен статус стартапа по Стартап-акту Туниса; заявки поданы",
+      desc: "Грантовый и инвестиционный аудит агротехнологического стартапа по бережному сбору пчелиного яда и мониторингу ульев, упаковка документов и заявок."
+    },
+    fr: {
+      title: "Nahoul Biotech (Sfax, Tunisie) — Startup Act & BERD",
+      contest: "Startup Act tunisien et programmes PME de la BERD",
+      role: "Auteur et concepteur de la demande",
+      metrics: "8 programmes BERD analysés, 13 freins identifiés, budget 3 640 350 RUB (145 614 TND), feuille de route 36 mois.",
+      requested: "3 640 350 RUB (145 614 TND)",
+      won: "Label Startup Act obtenu ; dossiers soumis",
+      desc: "Audit de financement et préparation de dossier pour une startup agrotech dédiée à la récolte douce du venin d'abeille et au suivi des ruches."
+    },
+    en: {
+      title: "Nahoul Biotech (Sfax, Tunisia) — Startup Act & EBRD",
+      contest: "Tunisian Startup Act & EBRD SME Support Programs",
+      role: "Proposal Author & Developer",
+      metrics: "8 EBRD programs assessed, 13 barriers mapped, 3,640,350 RUB (145,614 TND) budget, 36-month plan.",
+      requested: "3,640,350 RUB (145,614 TND)",
+      won: "Startup Act label granted; applications submitted",
+      desc: "Grant and funding readiness audit, financial structuring, and application package for an agrotech startup in apiculture and hive monitoring."
+    }
+  },
+  {
+    n: 4, year: "2025", country: "TN", sector: "media", status: "funded", wonRub: 526825,
+    ru: {
+      title: "Расширение студии фото- и видеосъёмки «Мк фильм мейкер»",
+      contest: "Льготное кредитование — Тунисский банк солидарности (БТС, 2025)",
+      role: "Автор и разработчик заявки",
+      metrics: "Бюджет 576 825 руб. (23 073 динар), 3 рабочих места, рост заказов с 240 до 600/год, окупаемость < 3 лет.",
+      requested: "526 825 руб. (21 073 динар)",
+      won: "526 825 руб. (21 073 динар — кредит БТС получен)",
+      desc: "Бизнес-план и 7-летняя финансовая модель для расширения фотостудии в Корбе (Набёль) до регионального фото- и видеопродакшена."
+    },
+    fr: {
+      title: "Extension du studio photo et vidéo « Mk Film Maker »",
+      contest: "Financement BTS — Banque Tunisienne de Solidarité (2025)",
+      role: "Auteur et concepteur de la demande",
+      metrics: "Budget 576 825 RUB (23 073 TND), 3 emplois, passage de 240 à 600 prestations/an, retour < 3 ans.",
+      requested: "526 825 RUB (21 073 TND)",
+      won: "526 825 RUB (21 073 TND — crédit BTS obtenu)",
+      desc: "Business plan et modèle financier sur 7 ans pour développer un studio photo à Korba (Nabeul) vers la production audiovisuelle."
+    },
+    en: {
+      title: "Expansion of Photo & Video Studio 'Mk Film Maker'",
+      contest: "Concessional Loan — Tunisian Solidarity Bank (BTS, 2025)",
+      role: "Proposal Author & Developer",
+      metrics: "576,825 RUB (23,073 TND) budget, 3 jobs, orders from 240 to 600/yr, payback < 3 yrs.",
+      requested: "526,825 RUB (21,073 TND)",
+      won: "526,825 RUB (21,073 TND — BTS loan secured)",
+      desc: "Business plan and 7-year financial model to scale a photo studio in Korba (Nabeul) into regional photo and video production."
+    }
+  },
+  {
+    n: 5, year: "2025", country: "RU", sector: "edtech", status: "approved_other", wonRub: 0,
+    ru: {
+      title: "Образовательно-игровая платформа «Ведьматика»",
+      contest: "Акселерационные программы технопарка «Южный» и «Сколково»",
+      role: "Автор и разработчик заявки",
+      metrics: "2 продуктовые линейки (в т.ч. для детей с ОВЗ), > 10 сегментов партнёров и заказчиков.",
+      requested: "Акселерация, менторство, доступ к грантам и заказчикам",
+      won: "Участие / подготовка к акселерации",
+      desc: "Упаковка и подготовка к акселерации безопасной образовательной игры без рекламы и донатов для дошкольников, школьников и детей с ОВЗ."
+    },
+    fr: {
+      title: "Plateforme éducative et ludique « Vedmatika »",
+      contest: "Programmes d'accélération Technoparc Sud et Skolkovo",
+      role: "Auteur et concepteur de la demande",
+      metrics: "2 gammes (dont public à besoins spécifiques), > 10 segments de partenaires et clients.",
+      requested: "Accélération, mentorat, accès aux subventions et clients",
+      won: "Préparation et intégration en accélération",
+      desc: "Structuration et préparation d'un jeu éducatif sans publicité ni achats intégrés pour jeunes publics et enfants à besoins spécifiques."
+    },
+    en: {
+      title: "Educational Game Platform 'Vedmatika'",
+      contest: "Southern Technopark & Skolkovo Acceleration Programs",
+      role: "Proposal Author & Developer",
+      metrics: "2 product lines (including special needs learners), 10+ partner and client segments.",
+      requested: "Acceleration, mentorship, grant & client access",
+      won: "Acceleration readiness & participation",
+      desc: "Packaging and acceleration preparation for an ad-free, no-microtransaction educational game for young learners and children with special needs."
+    }
+  },
+  {
+    n: 6, year: "2021", country: "TN", sector: "agritech", status: "funded", wonRub: 3000000,
+    ru: {
+      title: "Кооп Нефза — учебно-производственный центр для женщин-фермеров",
+      contest: "Гранты человеческой безопасности Правительства Японии (Посольство Японии в Тунисе, 2021)",
+      role: "Автор и разработчик заявки",
+      metrics: "Обучено 150 чел. (2024–2025), 15 постоянных рабочих мест, переработка молока выросла в 3 раза (с 1 000 до 3 000 л/сутки).",
+      requested: "3 000 000 руб. (120 000 динар)",
+      won: "3 000 000 руб. (120 000 динар — грант получен)",
+      desc: "Создание и оснащение в Нефзе (Бежа) учебного и перерабатывающего центра для женщин-фермеров и животноводов (молочная переработка и ткачество)."
+    },
+    fr: {
+      title: "Coop Nefza — centre de formation et transformation pour agricultrices",
+      contest: "Don sécurité humaine — Ambassade du Japon en Tunisie (2021)",
+      role: "Auteur et concepteur de la demande",
+      metrics: "150 personnes formées (2024–2025), 15 emplois permanents, lait transformé ×3 (1 000 à 3 000 L/j).",
+      requested: "3 000 000 RUB (120 000 TND)",
+      won: "3 000 000 RUB (120 000 TND — subvention obtenue)",
+      desc: "Création et équipement à Nefza (Béja) d'un centre de formation et de valorisation pour agricultrices et éleveurs (laiterie et tissage)."
+    },
+    en: {
+      title: "Coop Nefza — Training & Processing Hub for Women Farmers",
+      contest: "Human Security Grassroots Grant — Embassy of Japan in Tunisia (2021)",
+      role: "Proposal Author & Developer",
+      metrics: "150 trained (2024–2025), 15 permanent jobs, milk processing up 3× (1,000 to 3,000 L/day).",
+      requested: "3,000,000 RUB (120,000 TND)",
+      won: "3,000,000 RUB (120,000 TND — grant awarded)",
+      desc: "Establishing and equipping a training and processing center in Nefza (Béja) for women farmers and herders across dairy and weaving."
+    }
+  },
+  {
+    n: 7, year: "2021", country: "TN", sector: "digital", status: "not_funded", wonRub: 0,
+    ru: {
+      title: "Веб-платформа и мобильное приложение «ФРОМАПП» (Бежа)",
+      contest: "Фонд местного сотрудничества — Посольство Финляндии в Тунисе (2021)",
+      role: "Автор и разработчик заявки",
+      metrics: "План: 1 000 онлайн-магазинов, 4 рабочих места на 6 мес., охват > 200 000 производителей.",
+      requested: "1 876 075 руб. (75 043 динар)",
+      won: "Не поддержан (финансирование не получено)",
+      desc: "Заявка на создание социокультурной и торговой онлайн-платформы «ФРОМАПП» для продвижения ремесленников, фермеров и сыроделов Бежи."
+    },
+    fr: {
+      title: "Plateforme web et application mobile « FROMAPP » (Béja)",
+      contest: "Fonds de coopération locale — Ambassade de Finlande en Tunisie (2021)",
+      role: "Auteur et concepteur de la demande",
+      metrics: "Objectif : 1 000 boutiques en ligne, 4 emplois sur 6 mois, > 200 000 producteurs ciblés.",
+      requested: "1 876 075 RUB (75 043 TND)",
+      won: "Non retenu (financement non obtenu)",
+      desc: "Projet de plateforme numérique et d'application mobile FROMAPP pour la commercialisation des artisans, agriculteurs et fromagers de Béja."
+    },
+    en: {
+      title: "Web Platform & Mobile App 'FROMAPP' (Béja)",
+      contest: "Local Cooperation Fund — Embassy of Finland in Tunisia (2021)",
+      role: "Proposal Author & Developer",
+      metrics: "Target: 1,000 online shops, 4 jobs for 6 months, 200,000+ sector producers targeted.",
+      requested: "1,876,075 RUB (75,043 TND)",
+      won: "Not funded",
+      desc: "Proposal for a digital marketplace and mobile app to connect artisans, farmers, and cheesemakers in Béja with direct sales channels."
+    }
+  },
+  {
+    n: 8, year: "2021", country: "TN", sector: "tourism", status: "funded", wonRub: 11347500,
+    ru: {
+      title: "Бежа Лаб Тур — акселератор устойчивого туризма (Северо-Запад Туниса)",
+      contest: "Конкурс грантов Немецкого общества по международному сотрудничеству (ГИЦ, 2021)",
+      role: "Автор и разработчик заявки",
+      metrics: "Акселерация 30 микропредприятий и молодёжных проектов (3 зоны: Бежа, Джендуба, Эль-Кеф), 12 мес.",
+      requested: "11 347 500 руб. (453 900 динар)",
+      won: "11 347 500 руб. (453 900 динар — бюджет одобрен)",
+      desc: "Создание первого в Северо-Западном Тунисе регионального акселератора инноваций в сфере устойчивого и сельского туризма."
+    },
+    fr: {
+      title: "Béja Lab Tour — accélérateur du tourisme durable (Nord-Ouest)",
+      contest: "Appel à projets GIZ — promotion du tourisme durable en Tunisie (2021)",
+      role: "Auteur et concepteur de la demande",
+      metrics: "30 micro-entreprises et projets jeunes accompagnés (Béja, Jendouba, Le Kef), 12 mois.",
+      requested: "11 347 500 RUB (453 900 TND)",
+      won: "11 347 500 RUB (453 900 TND — budget approuvé)",
+      desc: "Déploiement d'un accélérateur régional d'innovation en tourisme durable et rural dans le Nord-Ouest de la Tunisie."
+    },
+    en: {
+      title: "Béja Lab Tour — Sustainable Tourism Accelerator (NW Tunisia)",
+      contest: "GIZ Sustainable Tourism Grant Competition (2021)",
+      role: "Proposal Author & Developer",
+      metrics: "30 micro-enterprises & youth initiatives accelerated across Béja, Jendouba & Le Kef (12 mos).",
+      requested: "11,347,500 RUB (453,900 TND)",
+      won: "11,347,500 RUB (453,900 TND — full budget approved)",
+      desc: "Regional sustainable tourism innovation accelerator supporting local entrepreneurs and rural tourism across Northwestern Tunisia."
+    }
+  },
+  {
+    n: 9, year: "2021", country: "TN", sector: "digital", status: "funded", wonRub: 500000,
+    ru: {
+      title: "Платформа электронной коммерции и соцмедиа «ФРОМАПП» (Тунис)",
+      contest: "Программа малых действий Посольства Швейцарии в Тунисе (2021)",
+      role: "Автор и разработчик заявки",
+      metrics: "1 000 онлайн-магазинов, 4 рабочих места на 6 мес., общий бюджет 1 923 575 руб. (76 943 динар).",
+      requested: "500 000 руб. (20 000 динар)",
+      won: "500 000 руб. (20 000 динар — поддержка получена)",
+      desc: "Запуск онлайн-платформы «ФРОМАПП» для прямых продаж ремесленных и фермерских товаров в партнёрстве с учреждениями культуры и ремёсел."
+    },
+    fr: {
+      title: "Plateforme e-commerce et réseaux sociaux « FROMAPP » (Tunisie)",
+      contest: "Programme de petites actions — Ambassade de Suisse en Tunisie (2021)",
+      role: "Auteur et concepteur de la demande",
+      metrics: "1 000 boutiques en ligne, 4 emplois sur 6 mois, budget global 1 923 575 RUB (76 943 TND).",
+      requested: "500 000 RUB (20 000 TND)",
+      won: "500 000 RUB (20 000 TND — soutien obtenu)",
+      desc: "Développement de la plateforme FROMAPP pour la vente directe des produits du terroir et de l'artisanat tunisien."
+    },
+    en: {
+      title: "E-Commerce & Social Media Platform 'FROMAPP' (Tunisia)",
+      contest: "Small Actions Program — Embassy of Switzerland in Tunisia (2021)",
+      role: "Proposal Author & Developer",
+      metrics: "1,000 online shops, 4 jobs for 6 months, total budget 1,923,575 RUB (76,943 TND).",
+      requested: "500,000 RUB (20,000 TND)",
+      won: "500,000 RUB (20,000 TND — funding secured)",
+      desc: "Digital commerce and community platform supporting direct sales for local artisans and agricultural producers in Tunisia."
+    }
+  },
+  {
+    n: 10, year: "2020", country: "TN", sector: "digital", status: "funded", wonRub: 500000,
+    ru: {
+      title: "Онлайн-платформа и приложение «ФРОМАПП» (Бежа)",
+      contest: "Конкурс и премия «Шабака» — номинация «Солидарная экономика» (февраль 2020)",
+      role: "Автор и разработчик заявки",
+      metrics: "Опора на опыт 2 фестивалей сыров (> 3 000 гостей открытия, 30+ экспонентов), обучение 2 специалистов.",
+      requested: "500 000 руб. (20 000 динар)",
+      won: "500 000 руб. (20 000 динар — поддержка получена)",
+      desc: "Конкурсная заявка в номинации «Солидарная экономика» на создание маркетплейса и приложения прямых продаж для ремесленников и фермеров Бежи."
+    },
+    fr: {
+      title: "Plateforme en ligne et application « FROMAPP » (Béja)",
+      contest: "Prix et concours Chabaka — catégorie Économie solidaire (février 2020)",
+      role: "Auteur et concepteur de la demande",
+      metrics: "Appui sur 2 éditions du festival (> 3 000 spectateurs à l'ouverture, 30+ exposants), 2 jeunes formés.",
+      requested: "500 000 RUB (20 000 TND)",
+      won: "500 000 RUB (20 000 TND — soutien obtenu)",
+      desc: "Projet d'économie solidaire visant à créer une place de marché directe pour les producteurs et artisans de la région de Béja."
+    },
+    en: {
+      title: "Online Platform & App 'FROMAPP' (Béja)",
+      contest: "Chabaka Award — Solidarity Economy Track (February 2020)",
+      role: "Proposal Author & Developer",
+      metrics: "Built on 2 cheese festival editions (3,000+ opening crowd, 30+ exhibitors), 2 youth trained.",
+      requested: "500,000 RUB (20,000 TND)",
+      won: "500,000 RUB (20,000 TND — award secured)",
+      desc: "Solidarity-economy marketplace and mobile app enabling direct sales for Béja artisans and small-scale food producers."
+    }
+  },
+  {
+    n: 11, year: "2019–2021", country: "TN", sector: "culture", status: "funded", wonRub: 9125000,
+    ru: {
+      title: "Национальный фестиваль сыров Бежи и культурное наследие (2019–2021)",
+      contest: "Государственные структуры Туниса (Минкультуры, Минтуризма, муниципалитет и губерния Бежи)",
+      role: "Автор и разработчик заявки",
+      metrics: "2019: 120 000 TND (3 000 000 ₽); 2020: 95 000 TND (2 375 000 ₽); 2021: 150 000 TND (3 750 000 ₽); онлайн-охват 30 000+.",
+      requested: "9 125 000 руб. (365 000 динар за 2019–2021 гг.)",
+      won: "9 125 000 руб. (365 000 динар получено за 3 года)",
+      desc: "Подготовка заявок на проведение и развитие фестиваля сыров, ярмарок ремёсел, студенческих конкурсов и культурных программ в Беже."
+    },
+    fr: {
+      title: "Festival des Fromages de Béja et patrimoine régional (2019–2021)",
+      contest: "Institutions publiques tunisiennes (Culture, Tourisme, Municipalité et Gouvernorat de Béja)",
+      role: "Auteur et concepteur de la demande",
+      metrics: "2019 : 120 000 TND ; 2020 : 95 000 TND ; 2021 : 150 000 TND ; 30 000+ internautes en format virtuel.",
+      requested: "9 125 000 RUB (365 000 TND sur 2019–2021)",
+      won: "9 125 000 RUB (365 000 TND obtenus sur 3 ans)",
+      desc: "Élaboration des dossiers de financement pour l'organisation du festival, des foires artisanales, des concours étudiants et animations."
+    },
+    en: {
+      title: "National Cheese Festival of Béja & Cultural Heritage (2019–2021)",
+      contest: "Tunisian Public Authorities (Culture, Tourism, Municipality & Governorate of Béja)",
+      role: "Proposal Author & Developer",
+      metrics: "2019: 120,000 TND; 2020: 95,000 TND; 2021: 150,000 TND; 30,000+ online reach in virtual editions.",
+      requested: "9,125,000 RUB (365,000 TND across 2019–2021)",
+      won: "9,125,000 RUB (365,000 TND secured over 3 years)",
+      desc: "Funding proposals for the cheese festival, artisan fairs, student competitions, and cultural heritage programming in Béja."
+    }
+  },
+  {
+    n: 12, year: "2022", country: "TN", sector: "agritech", status: "funded", wonRub: 1450000,
+    ru: {
+      title: "Расширение компании «Флав'Ор» — цех переработки ароматических растений",
+      contest: "Банковское финансирование и софинансирование проекта (январь 2022)",
+      role: "Автор и разработчик заявки",
+      metrics: "Бюджет 1 450 000 руб. (58 000 динар), 2 рабочих места, 140 л эфирных масел и 400 л гидролатов в 1-й год.",
+      requested: "675 000 руб. (27 000 динар — банковский кредит)",
+      won: "1 450 000 руб. (58 000 динар — полный бюджет профинансирован)",
+      desc: "Бизнес-план и 7-летняя финансовая модель для создания в Беже цеха дистилляции эфирных масел (мирт, розмарин, мята) и гидролатов."
+    },
+    fr: {
+      title: "Extension de « Flav'Or » — atelier de plantes aromatiques et médicinales",
+      contest: "Financement bancaire et montage financier (janvier 2022)",
+      role: "Auteur et concepteur de la demande",
+      metrics: "Budget 1 450 000 RUB (58 000 TND), 2 emplois, 140 L d'huiles essentielles et 400 L d'hydrolats la 1re année.",
+      requested: "675 000 RUB (27 000 TND — crédit bancaire)",
+      won: "1 450 000 RUB (58 000 TND — financement complet réuni)",
+      desc: "Business plan et modèle financier sur 7 ans pour un atelier de distillation à Béja (myrte, romarin, menthe, hydrolats)."
+    },
+    en: {
+      title: "Expansion of 'Flav'Or' — Aromatic & Medicinal Plant Workshop",
+      contest: "Bank Credit & Project Financing Package (January 2022)",
+      role: "Proposal Author & Developer",
+      metrics: "1,450,000 RUB (58,000 TND) budget, 2 jobs, 140 L essential oils & 400 L hydrosols in Year 1.",
+      requested: "675,000 RUB (27,000 TND — bank loan)",
+      won: "1,450,000 RUB (58,000 TND — full package funded)",
+      desc: "Business plan and 7-year financial model for a distillation workshop in Béja producing essential oils and hydrosols."
+    }
+  },
+  {
+    n: 13, year: "2024", country: "TN", sector: "agritech", status: "funded", wonRub: 200000,
+    ru: {
+      title: "Центр переработки шерсти и ремёсел (поддержка АФД / Фонд Франции)",
+      contest: "Поддержка Французского агентства развития (АФД) / Фонд Франции (2024)",
+      role: "Автор и разработчик заявки",
+      metrics: "Грант 200 000 руб. (8 000 динар по курсу 1 TND = 25 ₽) на развитие переработки шерсти и ремёсел.",
+      requested: "200 000 руб. (8 000 динар)",
+      won: "200 000 руб. (8 000 динар — грант получен)",
+      desc: "Подготовка заявки на грантовую поддержку развития центра переработки шерсти и ремесленного производства в Тунисе."
+    },
+    fr: {
+      title: "Centre de valorisation de la laine et d'artisanat (AFD / Fonds France)",
+      contest: "Appui AFD / Fonds France (2024)",
+      role: "Auteur et concepteur de la demande",
+      metrics: "Subvention de 200 000 RUB (8 000 TND à 25 RUB/TND) pour la filière laine et l'artisanat.",
+      requested: "200 000 RUB (8 000 TND)",
+      won: "200 000 RUB (8 000 TND — subvention obtenue)",
+      desc: "Rédaction d'une demande de soutien pour le développement d'une unité de valorisation de la laine et d'artisanat en Tunisie."
+    },
+    en: {
+      title: "Wool Processing & Craft Center (AFD / France Fund Support)",
+      contest: "AFD / France Fund Support (2024)",
+      role: "Proposal Author & Developer",
+      metrics: "200,000 RUB (8,000 TND at 25 RUB/TND) grant for wool processing and artisan activities.",
+      requested: "200,000 RUB (8,000 TND)",
+      won: "200,000 RUB (8,000 TND — grant received)",
+      desc: "Grant application supporting wool processing and artisanal production development in Tunisia."
+    }
+  },
+  {
+    n: 14, year: "2023", country: "TN", sector: "export", status: "funded", wonRub: 1875000,
+    ru: {
+      title: "Развитие экспорта объединения «Ви Рэйз» (ГИЦ)",
+      contest: "Программа поддержки экспортного потенциала — ГИЦ (2023)",
+      role: "Автор и разработчик заявки",
+      metrics: "Грант 1 875 000 руб. (75 000 динар по курсу 1 TND = 25 ₽) на экспортную готовность и продвижение.",
+      requested: "1 875 000 руб. (75 000 динар)",
+      won: "1 875 000 руб. (75 000 динар — финансирование получено)",
+      desc: "Подготовка заявки консорциума «Ви Рэйз» на развитие экспортных компетенций, стандартов качества и выхода на внешние рынки."
+    },
+    fr: {
+      title: "Développement à l'export du groupement « We Raise » (GIZ)",
+      contest: "Programme d'appui à l'export — GIZ (2023)",
+      role: "Auteur et concepteur de la demande",
+      metrics: "Financement de 1 875 000 RUB (75 000 TND à 25 RUB/TND) pour la mise à niveau et l'export.",
+      requested: "1 875 000 RUB (75 000 TND)",
+      won: "1 875 000 RUB (75 000 TND — financement obtenu)",
+      desc: "Préparation du dossier du groupement We Raise pour renforcer la compétitivité et l'accès aux marchés extérieurs."
+    },
+    en: {
+      title: "Export Development for 'We Raise' Consortium (GIZ)",
+      contest: "Export Readiness & Market Access Grant — GIZ (2023)",
+      role: "Proposal Author & Developer",
+      metrics: "1,875,000 RUB (75,000 TND at 25 RUB/TND) grant for export readiness and market expansion.",
+      requested: "1,875,000 RUB (75,000 TND)",
+      won: "1,875,000 RUB (75,000 TND — funding awarded)",
+      desc: "Grant application for the We Raise consortium to strengthen export readiness, quality standards, and international outreach."
+    }
+  },
+  {
+    n: 15, year: "2023", country: "TN", sector: "agritech", status: "funded", wonRub: 750000,
+    ru: {
+      title: "Центр переработки шерсти «ВитаВи» (ГИМЕД / КОНЕКТ)",
+      contest: "Программа ГИМЕД при участии КОНЕКТ (Тунис, 2023)",
+      role: "Автор и разработчик заявки",
+      metrics: "Грант 750 000 руб. (30 000 динар по курсу 1 TND = 25 ₽) на оснащение и запуск переработки шерсти.",
+      requested: "750 000 руб. (30 000 динар)",
+      won: "750 000 руб. (30 000 динар — грант получен)",
+      desc: "Разработка грантовой заявки «ВитаВи» в рамках программы ГИМЕД / КОНЕКТ на развитие локальной переработки местной шерсти."
+    },
+    fr: {
+      title: "Centre de transformation de la laine « VitaVie » (GIMED / CONECT)",
+      contest: "Programme GIMED avec CONECT (Tunisie, 2023)",
+      role: "Auteur et concepteur de la demande",
+      metrics: "Subvention de 750 000 RUB (30 000 TND à 25 RUB/TND) pour l'équipement et la valorisation de la laine.",
+      requested: "750 000 RUB (30 000 TND)",
+      won: "750 000 RUB (30 000 TND — subvention obtenue)",
+      desc: "Élaboration de la demande de subvention VitaVie dans le cadre de GIMED / CONECT pour la filière laine locale."
+    },
+    en: {
+      title: "Wool Processing Hub 'VitaVie' (GIMED / CONECT)",
+      contest: "GIMED Program with CONECT (Tunisia, 2023)",
+      role: "Proposal Author & Developer",
+      metrics: "750,000 RUB (30,000 TND at 25 RUB/TND) grant for local wool processing equipment and setup.",
+      requested: "750,000 RUB (30,000 TND)",
+      won: "750,000 RUB (30,000 TND — grant awarded)",
+      desc: "Grant application for VitaVie under the GIMED / CONECT program to develop local wool processing capabilities."
+    }
+  },
+  {
+    n: 16, year: "2021", country: "TN", sector: "media", status: "funded", wonRub: 5700000,
+    ru: {
+      title: "Социокультурный медиапроект «Эсприт» («Инвестмед»)",
+      contest: "Программа поддержки и финансирования «Инвестмед» (2021)",
+      role: "Автор и разработчик заявки",
+      metrics: "Грант 5 700 000 руб. (60 000 евро по курсу 1 EUR = 95 ₽).",
+      requested: "5 700 000 руб. (60 000 евро)",
+      won: "5 700 000 руб. (60 000 евро — финансирование получено)",
+      desc: "Разработка заявки и проектной документации для социокультурного медиапроекта «Эсприт» в рамках программы «Инвестмед»."
+    },
+    fr: {
+      title: "Projet média socioculturel « Esprit » (« Investmed »)",
+      contest: "Programme de soutien et financement « Investmed » (2021)",
+      role: "Auteur et concepteur de la demande",
+      metrics: "Subvention de 5 700 000 RUB (60 000 EUR à 95 RUB/EUR).",
+      requested: "5 700 000 RUB (60 000 EUR)",
+      won: "5 700 000 RUB (60 000 EUR — financement obtenu)",
+      desc: "Préparation de la demande et du dossier projet pour l'initiative média socioculturelle Esprit sous Investmed."
+    },
+    en: {
+      title: "Sociocultural Media Project 'Esprit' ('Investmed')",
+      contest: "Investmed Support & Financing Program (2021)",
+      role: "Proposal Author & Developer",
+      metrics: "5,700,000 RUB (60,000 EUR at 95 RUB/EUR) grant funding.",
+      requested: "5,700,000 RUB (60,000 EUR)",
+      won: "5,700,000 RUB (60,000 EUR — funding awarded)",
+      desc: "Grant proposal and project documentation for the Esprit sociocultural media initiative under Investmed."
+    }
+  },
+  {
+    n: 17, year: "2022", country: "TN", sector: "agritech", status: "funded", wonRub: 5000000,
+    ru: {
+      title: "Модернизация сыродельни «Благуи Лэ» («ТРАСЕ», Дания)",
+      contest: "Программа «ТРАСЕ» при поддержке МИД / Дании (2022)",
+      role: "Автор и разработчик заявки",
+      metrics: "Грант 5 000 000 руб. (200 000 динар по курсу 1 TND = 25 ₽) на модернизацию производства сыров.",
+      requested: "5 044 750 руб. (201 790 динар)",
+      won: "5 000 000 руб. (200 000 динар — грант получен)",
+      desc: "Подготовка грантовой заявки на модернизацию и техническое оснащение сыродельни «Благуи Лэ» по программе «ТРАСЕ»."
+    },
+    fr: {
+      title: "Modernisation de la fromagerie « Blagui Lait » (« TRACE », Danemark)",
+      contest: "Programme « TRACE » (coopération danoise, 2022)",
+      role: "Auteur et concepteur de la demande",
+      metrics: "Subvention de 5 000 000 RUB (200 000 TND à 25 RUB/TND) pour la modernisation fromagère.",
+      requested: "5 044 750 RUB (201 790 TND)",
+      won: "5 000 000 RUB (200 000 TND — subvention obtenue)",
+      desc: "Élaboration du dossier de modernisation et d'équipement de la fromagerie Blagui Lait dans le cadre de TRACE."
+    },
+    en: {
+      title: "Modernization of 'Blagui Lait' Creamery ('TRACE', Denmark)",
+      contest: "TRACE Program (Danish Cooperation, 2022)",
+      role: "Proposal Author & Developer",
+      metrics: "5,000,000 RUB (200,000 TND at 25 RUB/TND) grant for creamery modernization.",
+      requested: "5,044,750 RUB (201,790 TND)",
+      won: "5,000,000 RUB (200,000 TND — grant awarded)",
+      desc: "Grant application for upgrading and equipping the Blagui Lait cheese production facility under TRACE."
+    }
+  },
+  {
+    n: 18, year: "2025", country: "TN", sector: "edtech", status: "funded", wonRub: 1875000,
+    ru: {
+      title: "Детский клуб программирования «Кибер Ван, Тунис» («ВАИР»)",
+      contest: "Программа «ВАИР» (2025)",
+      role: "Автор и разработчик заявки",
+      metrics: "Грант 1 875 000 руб. (75 000 динар по курсу 1 TND = 25 ₽) на запуск и развитие детского клуба программирования.",
+      requested: "1 875 000 руб. (75 000 динар)",
+      won: "1 875 000 руб. (75 000 динар — финансирование получено)",
+      desc: "Подготовка заявки на создание детского клуба программирования «Кибер Ван, Тунис» в рамках программы «ВАИР»."
+    },
+    fr: {
+      title: "Club de programmation pour enfants « Kiber One, Tunisie » (« VAIR »)",
+      contest: "Programme « VAIR » (2025)",
+      role: "Auteur et concepteur de la demande",
+      metrics: "Financement de 1 875 000 RUB (75 000 TND à 25 RUB/TND) pour le lancement du club.",
+      requested: "1 875 000 RUB (75 000 TND)",
+      won: "1 875 000 RUB (75 000 TND — financement obtenu)",
+      desc: "Préparation du dossier de lancement du club de programmation jeunesse Kiber One, Tunisie dans le cadre du programme VAIR."
+    },
+    en: {
+      title: "Children's Coding Club 'Kiber One, Tunisia' ('VAIR')",
+      contest: "VAIR Program (2025)",
+      role: "Proposal Author & Developer",
+      metrics: "1,875,000 RUB (75,000 TND at 25 RUB/TND) grant for launching the coding club.",
+      requested: "1,875,000 RUB (75,000 TND)",
+      won: "1,875,000 RUB (75,000 TND — funding awarded)",
+      desc: "Grant proposal for launching the Kiber One, Tunisia youth coding club under the VAIR program."
+    }
+  },
+  {
+    n: 19, year: "2025", country: "TN", sector: "agritech", status: "approved_other", wonRub: 0,
+    ru: {
+      title: "Предприятие переработки шерсти — акселерация проекта (июль 2025)",
+      contest: "Программа поддержки инклюзивного предпринимательства (июль 2025)",
+      role: "Автор и разработчик заявки",
+      metrics: "Успешный отбор: предприятие приглашено на цикл обучения, направленного на акселерацию проекта.",
+      requested: "Участие в цикле обучения для акселерации проекта",
+      won: "Приглашение на цикл обучения и акселерации проекта",
+      desc: "Подготовка заявки на участие предприятия переработки шерсти в цикле обучения, направленном на акселерацию проекта."
+    },
+    fr: {
+      title: "Atelier de valorisation de la laine — cycle d'accélération (juillet 2025)",
+      contest: "Programme d'appui à l'entrepreneuriat inclusif (juillet 2025)",
+      role: "Auteur et concepteur de la demande",
+      metrics: "Sélection réussie : invitation au cycle de formation orienté accélération du projet.",
+      requested: "Participation au cycle de formation et d'accélération",
+      won: "Invitation au cycle de formation et d'accélération",
+      desc: "Préparation de la candidature pour intégrer un parcours de formation dédié à l'accélération du projet de valorisation de la laine."
+    },
+    en: {
+      title: "Wool Processing Enterprise — Project Acceleration Track (July 2025)",
+      contest: "Inclusive Entrepreneurship Support Program (July 2025)",
+      role: "Proposal Author & Developer",
+      metrics: "Selected: invited to a training cycle focused on project acceleration.",
+      requested: "Training cycle for project acceleration",
+      won: "Invited to project acceleration training cycle",
+      desc: "Application preparation for joining a training cycle aimed at accelerating a wool processing initiative."
+    }
+  },
+  {
+    n: 20, year: "2022", country: "TN", sector: "agritech", status: "approved_other", wonRub: 0,
+    ru: {
+      title: "Сопровождение обучения работников сыродельни «Благуи Лэ» («МЕДАП», ЕС)",
+      contest: "Проект «МЕДАП», финансируемый в Тунисе Европейским союзом (2022)",
+      role: "Автор и разработчик заявки",
+      metrics: "10-дневное обучение 3 сотрудников + 2 дня сопровождения на производстве, техкарты сыров, отчёты.",
+      requested: "Услуги по организации обучения и подготовке отчётов по программе ЕС",
+      won: "Реализован контракт на сопровождение обучения и отчётность («МЕДАП», ЕС)",
+      desc: "Организация и сопровождение обучения работников сыродельни «Благуи Лэ» (Нефза, Бежа) и написание отчётов в рамках проекта «МЕДАП» (ЕС)."
+    },
+    fr: {
+      title: "Accompagnement de la formation à la fromagerie « Blagui Lait » (« MEDUP », UE)",
+      contest: "Projet « MEDUP » financé en Tunisie par l'Union européenne (2022)",
+      role: "Auteur et concepteur de la demande",
+      metrics: "10 jours de formation (3 salariés) + 2 jours d'appui en production, fiches techniques, rapports.",
+      requested: "Organisation de la formation et rédaction des rapports (MEDUP, UE)",
+      won: "Mission réalisée (accompagnement formation et rapports MEDUP, UE)",
+      desc: "Organisation et suivi de la formation des équipes de la fromagerie Blagui Lait (Nefza, Béja) et rédaction des rapports sous MEDUP (UE)."
+    },
+    en: {
+      title: "Staff Training Support at 'Blagui Lait' Creamery ('MEDUP', EU)",
+      contest: "MEDUP Project Funded in Tunisia by the European Union (2022)",
+      role: "Proposal Author & Developer",
+      metrics: "10-day training for 3 staff + 2 days on-site production support, cheese specs, reporting.",
+      requested: "Training coordination & reporting under EU MEDUP project",
+      won: "Completed training support & reporting under EU MEDUP",
+      desc: "Coordinating and supporting cheese-making staff training at Blagui Lait (Nefza, Béja) and authoring reports under the EU-funded MEDUP project."
+    }
+  },
+  {
+    n: 21, year: "2023", country: "TN", sector: "agritech", status: "approved_other", wonRub: 0,
+    ru: {
+      title: "Оснащение и акселерация «Флав'Ор» («ПРОАГРО»)",
+      contest: "Программа «ПРОАГРО» (декабрь 2023)",
+      role: "Автор и разработчик заявки",
+      metrics: "Обучение и акселерация + 2 дегидратора «Биосек Де Люкс Б12» (12 корзин, 5–7 кг каждый, договор от 14.12.2023).",
+      requested: "Участие в акселерации, обучение и оборудование «ПРОАГРО»",
+      won: "Получено обучение и 2 профессиональных дегидратора по программе «ПРОАГРО»",
+      desc: "Сопровождение заявки «Флав'Ор» на акселерацию и оснащение: получены обучение и 2 дегидратора по программе «ПРОАГРО»."
+    },
+    fr: {
+      title: "Équipement et accélération de « Flav'Or » (« PROAGRO »)",
+      contest: "Programme « PROAGRO » (décembre 2023)",
+      role: "Auteur et concepteur de la demande",
+      metrics: "Formation et accélération + 2 déshydrateurs Biosec De Luxe B12 (12 paniers, contrat du 14/12/2023).",
+      requested: "Accélération, formation et équipement PROAGRO",
+      won: "Formation et 2 déshydrateurs professionnels obtenus via PROAGRO",
+      desc: "Accompagnement de Flav'Or pour l'accélération et l'équipement : formation et 2 déshydrateurs obtenus dans le cadre de PROAGRO."
+    },
+    en: {
+      title: "Equipment & Acceleration for 'Flav'Or' ('PROAGRO')",
+      contest: "PROAGRO Program (December 2023)",
+      role: "Proposal Author & Developer",
+      metrics: "Training & acceleration + 2 Biosec De Luxe B12 dehydrators (12 trays, 5–7 kg each, contract 14/12/2023).",
+      requested: "Acceleration, training & PROAGRO equipment",
+      won: "Training & 2 commercial dehydrators received under PROAGRO",
+      desc: "Application support for Flav'Or's acceleration and equipment track: training and 2 dehydrators secured under PROAGRO."
+    }
+  },
+  {
+    n: 22, year: "2020", country: "TN", sector: "digital", status: "funded", wonRub: 1500000,
+    ru: {
+      title: "Маркетплейс ремесленных товаров «ВитаВи» (2020)",
+      contest: "Постковидная программа поддержки предприятий (2020; при поддержке АБР, ФРГ, Великобритании, АФД)",
+      role: "Автор и разработчик заявки",
+      metrics: "Цель: 1 000 онлайн-магазинов для ремесленников, плановый оборот > 5 000 000 руб. (200 000 динар).",
+      requested: "1 500 000 руб. (60 000 динар)",
+      won: "1 500 000 руб. (60 000 динар — грант получен)",
+      desc: "Оформление участия «ВитаВи» в постковидной программе поддержки 2020 года и получение 60 000 динар на создание маркетплейса ремесленных товаров."
+    },
+    fr: {
+      title: "Marketplace de produits artisanaux « VitaVie » (2020)",
+      contest: "Programme post-Covid d'appui aux entreprises (2020 ; BAD, Allemagne, Royaume-Uni, AFD)",
+      role: "Auteur et concepteur de la demande",
+      metrics: "Objectif : 1 000 boutiques pour artisans, CA visé > 5 000 000 RUB (200 000 TND).",
+      requested: "1 500 000 RUB (60 000 TND)",
+      won: "1 500 000 RUB (60 000 TND — financement obtenu)",
+      desc: "Montage de la participation de VitaVie au dispositif post-Covid 2020 avec obtention de 60 000 TND pour une marketplace artisanale."
+    },
+    en: {
+      title: "Handicraft Marketplace 'VitaVie' (2020)",
+      contest: "Post-Covid Enterprise Support Program (2020; AfDB, Germany, UK, AFD)",
+      role: "Proposal Author & Developer",
+      metrics: "Target: 1,000 artisan shops, projected revenue > 5,000,000 RUB (200,000 TND).",
+      requested: "1,500,000 RUB (60,000 TND)",
+      won: "1,500,000 RUB (60,000 TND — grant received)",
+      desc: "Application support for VitaVie in the 2020 post-Covid enterprise program, securing 60,000 TND to build an artisan marketplace."
+    }
+  },
+  {
+    n: 23, year: "2021", country: "TN", sector: "culture", status: "funded", wonRub: 700000,
+    ru: {
+      title: "Фестиваль сыров Бежи — 4-й выпуск «Надежда» (декабрь 2021)",
+      contest: "«Дни предпринимательства и развития — Региональные шатры» (2021)",
+      role: "Автор и разработчик заявки",
+      metrics: "3 дня (24–26.12.2021), 80 учеников и студентов в мастерских/конкурсах, смета 700 000 руб. (28 000 динар).",
+      requested: "700 000 руб. (28 000 динар)",
+      won: "700 000 руб. (28 000 динар — финансирование получено)",
+      desc: "Заявка на 4-й выпуск фестиваля сыров в Беже: ярмарка сыров и местных продуктов, молодёжные мастерские, спектакль и круглый стол."
+    },
+    fr: {
+      title: "Festival des Fromages de Béja — 4e édition « Espoir » (décembre 2021)",
+      contest: "Journées de l'Entreprise et du Développement — Tentes régionales (2021)",
+      role: "Auteur et concepteur de la demande",
+      metrics: "3 jours (24–26/12/2021), 80 élèves et étudiants en ateliers/concours, budget 700 000 RUB (28 000 TND).",
+      requested: "700 000 RUB (28 000 TND)",
+      won: "700 000 RUB (28 000 TND — financement obtenu)",
+      desc: "Projet de la 4e édition à Béja : foire du terroir, ateliers jeunes, spectacle et table ronde sur la relance post-Covid."
+    },
+    en: {
+      title: "Béja Cheese Festival — 4th Edition 'Hope' (December 2021)",
+      contest: "Enterprise & Development Days — Regional Tents (2021)",
+      role: "Proposal Author & Developer",
+      metrics: "3 days (Dec 24–26, 2021), 80 students in workshops/contests, 700,000 RUB (28,000 TND) budget.",
+      requested: "700,000 RUB (28,000 TND)",
+      won: "700,000 RUB (28,000 TND — funding received)",
+      desc: "Grant proposal for the 4th Béja festival edition: cheese and local product fair, youth workshops, theater, and post-Covid roundtables."
+    }
+  },
+  {
+    n: 24, year: "2026", country: "RU", sector: "social", status: "not_funded", wonRub: 0,
+    ru: {
+      title: "Академия Миллион Друзей (заявка № 26-2-012873)",
+      contest: "Второй конкурс Фонда президентских грантов (2026)",
+      role: "Автор и разработчик заявки",
+      metrics: "План на 36 мес.: 30 000 детей (8–14 лет), 150 000 добрых миссий, охват 4 000 000, бюджет 16 596 175 руб.",
+      requested: "12 306 167 руб. (общий бюджет 16 596 175 руб.)",
+      won: "Финансирование не получено",
+      desc: "Образовательная онлайн-экосистема для детей 8–14 лет: модули по эмпатии и бережному отношению к животным, конвертация миссий в помощь приютам."
+    },
+    fr: {
+      title: "Académie Un Million d'Amis (dossier n° 26-2-012873)",
+      contest: "2e concours du Fonds présidentiel des subventions (2026)",
+      role: "Auteur et concepteur de la demande",
+      metrics: "Objectif 36 mois : 30 000 enfants (8–14 ans), 150 000 missions, portée 4 000 000, budget 16 596 175 RUB.",
+      requested: "12 306 167 RUB (budget total 16 596 175 RUB)",
+      won: "Financement non obtenu",
+      desc: "Écosystème éducatif en ligne pour les 8–14 ans : modules sur l'empathie et le respect des animaux liés à l'aide aux refuges."
+    },
+    en: {
+      title: "Million Friends Academy (Application #26-2-012873)",
+      contest: "2nd Presidential Grants Foundation Competition (2026)",
+      role: "Proposal Author & Developer",
+      metrics: "36-mo target: 30,000 children (ages 8–14), 150,000 missions, 4,000,000 reach, 16,596,175 RUB budget.",
+      requested: "12,306,167 RUB (16,596,175 RUB total budget)",
+      won: "Not funded",
+      desc: "Online educational platform for ages 8–14 combining empathy modules and good-deed missions converted into shelter support."
+    }
+  },
+  {
+    n: 25, year: "2026", country: "RU", sector: "social", status: "active", wonRub: 500000,
+    ru: {
+      title: "Фандрайзинговые сборы Фонда «В Будущее!» («Совкомбанк про добро»)",
+      contest: "Благотворительная платформа «Совкомбанк про добро» (2026)",
+      role: "Автор и разработчик заявки",
+      metrics: "Активные кампании помощи бездомным животным; уже собрано 500 000 руб., сборы продолжаются.",
+      requested: "Открытый сбор на платформе (собрано 500 000 руб.)",
+      won: "500 000 руб. (уже собрано; сборы в процессе)",
+      desc: "Подготовка и ведение благотворительных сборов Фонда «В Будущее!» на платформе «Совкомбанк про добро»."
+    },
+    fr: {
+      title: "Collectes de dons de la Fondation « Vers l'Avenir ! » (« Sovcombank Pro Dobro »)",
+      contest: "Plateforme solidaire « Sovcombank Pro Dobro » (2026)",
+      role: "Auteur et concepteur de la demande",
+      metrics: "Campagnes actives pour les animaux sans abri ; 500 000 RUB déjà collectés, collectes en cours.",
+      requested: "Collecte ouverte (500 000 RUB déjà collectés)",
+      won: "500 000 RUB (déjà collectés ; en cours)",
+      desc: "Préparation et suivi des campagnes de collecte de la Fondation « Vers l'Avenir ! » sur la plateforme Sovcombank Pro Dobro."
+    },
+    en: {
+      title: "Fundraising Campaigns for Into the Future! Foundation ('Sovcombank Pro Dobro')",
+      contest: "Sovcombank Pro Dobro Charity Platform (2026)",
+      role: "Proposal Author & Developer",
+      metrics: "Active animal welfare campaigns; 500,000 RUB already raised, ongoing.",
+      requested: "Open campaign (500,000 RUB raised to date)",
+      won: "500,000 RUB (already raised; ongoing)",
+      desc: "Preparing and managing charity fundraising campaigns for the Into the Future! Foundation on Sovcombank Pro Dobro."
+    }
+  }
+];
+
+const UI = {
+  ru: {
+    title: "Грантовое портфолио — Виктория Шелли",
+    subtitle: "25 проектов, грантов, программ поддержки и фандрайзинговых кампаний (2019–2026) · Роль: Автор и разработчик заявки",
+    kTotalLabel: "Всего проектов в портфолио",
+    kTotalSub: "Россия и Тунис (2019–2026)",
+    kWonLabel: "Привлечённое финансирование",
+    kWonSub: "Курсы: 1 TND = 25 ₽ · 1 EUR = 95 ₽",
+    kFundedLabel: "Поддержано / реализовано",
+    kFundedSub: "16 денежных + 5 неденежных/статусов",
+    kRoleLabel: "Основная роль",
+    kRoleSub: "Концепция, логика, бюджет, отчётность",
+    searchPlaceholder: "Поиск по названию, конкурсу, показателям...",
+    viewCards: "Карточки",
+    viewTable: "Таблица",
+    btnCsv: "CSV",
+    btnPrint: "PDF / Печать",
+    moreBtn: "Подробнее",
+    footer: "Грантовое портфолио Виктории Шелли · Подготовлено для резюме и презентации опыта (без персональных данных третьих лиц)",
+    statuses: {
+      all: "Все статусы",
+      funded: "Финансирование получено / сборы идут",
+      approved_other: "Одобрено / акселерация / контракт",
+      not_funded: "Не поддержан",
+      draft: "В разработке"
+    },
+    statusBadge: {
+      funded: "Поддержано",
+      approved_other: "Участие / одобрено",
+      not_funded: "Без финансирования",
+      draft: "В разработке"
+    },
+    countries: { all: "Все страны", TN: "Тунис", RU: "Россия" },
+    sectors: {
+      all: "Все направления",
+      agritech: "Агробизнес и переработка",
+      digital: "Цифровые платформы и e-commerce",
+      culture: "Культура и наследие",
+      social: "Социальные проекты и НКО",
+      edtech: "Образование и EdTech",
+      media: "Медиа и продакшн",
+      tourism: "Туризм и акселерация",
+      export: "Экспорт и развитие"
+    },
+    headers: ["№", "Проект", "Конкурс / программа", "Запрашиваемая сумма", "Результат / сумма", "Роль"],
+    lblContest: "Конкурс / программа",
+    lblRole: "Роль",
+    lblMetrics: "Количественные показатели",
+    lblRequested: "Запрашиваемая сумма",
+    lblWon: "Итог / выигранная сумма",
+    lblDesc: "Краткая суть проекта"
+  },
+  fr: {
+    title: "Portfolio subventions & projets — Viktoria Chelly",
+    subtitle: "25 projets, subventions, programmes d'appui et collectes (2019–2026) · Rôle : Auteur et concepteur de la demande",
+    kTotalLabel: "Total des projets au portfolio",
+    kTotalSub: "Tunisie et Russie (2019–2026)",
+    kWonLabel: "Financements mobilisés",
+    kWonSub: "Taux : 1 TND = 25 ₽ · 1 EUR = 95 ₽",
+    kFundedLabel: "Soutenus / réalisés",
+    kFundedSub: "16 financiers + 5 appuis/labels/missions",
+    kRoleLabel: "Rôle principal",
+    kRoleSub: "Cadrage, logique, budget, reporting",
+    searchPlaceholder: "Rechercher un projet, bailleur, indicateur...",
+    viewCards: "Cartes",
+    viewTable: "Tableau",
+    btnCsv: "CSV",
+    btnPrint: "PDF / Imprimer",
+    moreBtn: "Détails",
+    footer: "Portfolio de subventions et projets de Viktoria Chelly · Synthèse pour CV et présentation (données de tiers anonymisées)",
+    statuses: {
+      all: "Tous les statuts",
+      funded: "Financé / collecte en cours",
+      approved_other: "Approuvé / accélération / mission",
+      not_funded: "Non financé",
+      draft: "En préparation"
+    },
+    statusBadge: {
+      funded: "Financé",
+      approved_other: "Appui / mission",
+      not_funded: "Non financé",
+      draft: "En préparation"
+    },
+    countries: { all: "Tous les pays", TN: "Tunisie", RU: "Russie" },
+    sectors: {
+      all: "Tous les secteurs",
+      agritech: "Agroalimentaire & transformation",
+      digital: "Plateformes numériques & e-commerce",
+      culture: "Culture & patrimoine",
+      social: "Projets sociaux & ONG",
+      edtech: "Éducation & EdTech",
+      media: "Médias & production",
+      tourism: "Tourisme & accélération",
+      export: "Export & développement"
+    },
+    headers: ["N°", "Projet", "Programme / concours", "Montant demandé", "Résultat / montant", "Rôle"],
+    lblContest: "Programme / concours",
+    lblRole: "Rôle",
+    lblMetrics: "Indicateurs clés",
+    lblRequested: "Montant demandé",
+    lblWon: "Résultat / montant obtenu",
+    lblDesc: "Résumé du projet"
+  },
+  en: {
+    title: "Grant & Project Portfolio — Viktoria Chelly",
+    subtitle: "25 grant applications, support programs, and fundraising campaigns (2019–2026) · Role: Proposal Author & Developer",
+    kTotalLabel: "Total portfolio cases",
+    kTotalSub: "Tunisia & Russia (2019–2026)",
+    kWonLabel: "Funding mobilized",
+    kWonSub: "Rates: 1 TND = 25 ₽ · 1 EUR = 95 ₽",
+    kFundedLabel: "Supported / completed",
+    kFundedSub: "16 monetary + 5 non-monetary/labels/missions",
+    kRoleLabel: "Primary role",
+    kRoleSub: "Concept, logframe, budget, reporting",
+    searchPlaceholder: "Search by project, funder, metrics...",
+    viewCards: "Cards",
+    viewTable: "Table",
+    btnCsv: "CSV",
+    btnPrint: "PDF / Print",
+    moreBtn: "Details",
+    footer: "Grant & Project Portfolio of Viktoria Chelly · Prepared for CV and capability overview (third-party personal data excluded)",
+    statuses: {
+      all: "All statuses",
+      funded: "Funded / fundraising active",
+      approved_other: "Approved / acceleration / contract",
+      not_funded: "Not funded",
+      draft: "In progress"
+    },
+    statusBadge: {
+      funded: "Funded",
+      approved_other: "Approved / track",
+      not_funded: "Not funded",
+      draft: "In progress"
+    },
+    countries: { all: "All countries", TN: "Tunisia", RU: "Russia" },
+    sectors: {
+      all: "All sectors",
+      agritech: "Agri-food & processing",
+      digital: "Digital platforms & e-commerce",
+      culture: "Culture & heritage",
+      social: "Social & NGO initiatives",
+      edtech: "Education & EdTech",
+      media: "Media & production",
+      tourism: "Tourism & acceleration",
+      export: "Export & growth"
+    },
+    headers: ["#", "Project", "Program / call", "Requested amount", "Outcome / amount", "Role"],
+    lblContest: "Program / call",
+    lblRole: "Role",
+    lblMetrics: "Key metrics",
+    lblRequested: "Requested amount",
+    lblWon: "Outcome / amount",
+    lblDesc: "Project overview"
+  }
+};
+
+let lang = "ru";
+let viewMode = "cards";
+
+function populateSelects() {
+  const t = UI[lang];
+  const stSel = document.getElementById("filter-status");
+  const coSel = document.getElementById("filter-country");
+  const seSel = document.getElementById("filter-sector");
+  const prevSt = stSel.value || "all";
+  const prevCo = coSel.value || "all";
+  const prevSe = seSel.value || "all";
+
+  stSel.innerHTML = Object.entries(t.statuses).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
+  coSel.innerHTML = Object.entries(t.countries).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
+  seSel.innerHTML = Object.entries(t.sectors).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
+
+  stSel.value = prevSt;
+  coSel.value = prevCo;
+  seSel.value = prevSe;
+}
+
+function applyLang() {
+  const t = UI[lang];
+  document.documentElement.lang = lang;
+  document.getElementById("t-title").textContent = t.title;
+  document.getElementById("t-subtitle").textContent = t.subtitle;
+  document.getElementById("k-total-label").textContent = t.kTotalLabel;
+  document.getElementById("k-total-sub").textContent = t.kTotalSub;
+  document.getElementById("k-won-label").textContent = t.kWonLabel;
+  document.getElementById("k-won-sub").textContent = t.kWonSub;
+  document.getElementById("k-funded-label").textContent = t.kFundedLabel;
+  document.getElementById("k-funded-sub").textContent = t.kFundedSub;
+  document.getElementById("k-role-label").textContent = t.kRoleLabel;
+  document.getElementById("k-role-sub").textContent = t.kRoleSub;
+  document.getElementById("search-input").placeholder = t.searchPlaceholder;
+  document.getElementById("view-cards").textContent = t.viewCards;
+  document.getElementById("view-table").textContent = t.viewTable;
+  document.getElementById("btn-csv").textContent = t.btnCsv;
+  document.getElementById("btn-print").textContent = t.btnPrint;
+  document.getElementById("t-footer").textContent = t.footer;
+
+  document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+  populateSelects();
+  render();
+}
+
+function getFiltered() {
+  const q = document.getElementById("search-input").value.trim().toLowerCase();
+  const st = document.getElementById("filter-status").value;
+  const co = document.getElementById("filter-country").value;
+  const se = document.getElementById("filter-sector").value;
+
+  return CASES.filter(c => {
+    if (st !== "all" && c.status !== st) return false;
+    if (co !== "all" && c.country !== co) return false;
+    if (se !== "all" && c.sector !== se) return false;
+    if (!q) return true;
+    const d = c[lang];
+    return [d.title, d.contest, d.desc, d.metrics, d.won, c.year].join(" ").toLowerCase().includes(q);
+  });
+}
+
+function badgeClass(status) {
+  if (status === "funded" || status === "approved_other") return "badge badge-ok";
+  if (status === "draft") return "badge badge-warn";
+  return "badge badge-neutral";
+}
+
+function openModal(item) {
+  const t = UI[lang];
+  const d = item[lang];
+  document.getElementById("m-num").textContent = `#${item.n} · ${item.year} · ${t.countries[item.country]}`;
+  document.getElementById("m-title").textContent = d.title;
+  document.getElementById("m-body").innerHTML = `
+    <div class="modal-row"><strong>${t.lblContest}</strong>${d.contest}</div>
+    <div class="modal-row"><strong>${t.lblRole}</strong>${d.role}</div>
+    <div class="modal-row"><strong>${t.lblDesc}</strong>${d.desc}</div>
+    <div class="modal-row"><strong>${t.lblMetrics}</strong>${d.metrics}</div>
+    <div class="modal-row"><strong>${t.lblRequested}</strong>${d.requested}</div>
+    <div class="modal-row"><strong>${t.lblWon}</strong>${d.won}</div>
+  `;
+  document.getElementById("modal").classList.add("open");
+}
+
+function render() {
+  const t = UI[lang];
+  const list = getFiltered();
+  const cardsEl = document.getElementById("cards-view");
+  const tableEl = document.getElementById("table-view");
+
+  cardsEl.style.display = viewMode === "cards" ? "grid" : "none";
+  tableEl.style.display = viewMode === "table" ? "block" : "none";
+
+  cardsEl.innerHTML = list.map(c => {
+    const d = c[lang];
+    return `
+      <article class="case-card">
+        <div>
+          <div class="case-top">
+            <span class="case-num">#${c.n} · ${c.year} · ${t.countries[c.country]}</span>
+            <span class="${badgeClass(c.status)}">${t.statusBadge[c.status]}</span>
+          </div>
+          <h3 class="case-title">${d.title}</h3>
+          <div class="case-meta">${d.contest}</div>
+          <p class="case-desc" style="margin-top:8px;">${d.desc}</p>
+          <p class="case-meta" style="margin-top:8px;"><strong>${t.lblMetrics}:</strong> ${d.metrics}</p>
+        </div>
+        <div class="case-foot">
+          <span>${d.won}</span>
+          <button class="link-btn" onclick="openModalById(${c.n})">${t.moreBtn}</button>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  document.getElementById("table-head").innerHTML = t.headers.map(h => `<th>${h}</th>`).join("");
+  document.getElementById("table-body").innerHTML = list.map(c => {
+    const d = c[lang];
+    return `
+      <tr>
+        <td>${c.n}</td>
+        <td><strong>${d.title}</strong><br><span class="case-meta">${c.year} · ${t.countries[c.country]}</span></td>
+        <td>${d.contest}</td>
+        <td>${d.requested}</td>
+        <td><span class="${badgeClass(c.status)}">${t.statusBadge[c.status]}</span><br><span style="display:block;margin-top:4px;">${d.won}</span></td>
+        <td>${d.role}</td>
+      </tr>
+    `;
+  }).join("");
+}
+
+window.openModalById = function(n) {
+  const item = CASES.find(x => x.n === n);
+  if (item) openModal(item);
+};
+
+function exportCsv() {
+  const t = UI[lang];
+  const rows = [
+    ["#", "Year", "Country", "Title", "Program", "Metrics", "Requested", "Outcome", "Role"]
+  ];
+  getFiltered().forEach(c => {
+    const d = c[lang];
+    rows.push([c.n, c.year, t.countries[c.country], d.title, d.contest, d.metrics, d.requested, d.won, d.role]);
+  });
+  const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+  const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `grant-portfolio-${lang}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+document.querySelectorAll(".lang-btn").forEach(btn => {
+  btn.addEventListener("click", () => { lang = btn.dataset.lang; applyLang(); });
+});
+document.getElementById("view-cards").addEventListener("click", () => {
+  viewMode = "cards";
+  document.getElementById("view-cards").classList.add("active");
+  document.getElementById("view-table").classList.remove("active");
+  render();
+});
+document.getElementById("view-table").addEventListener("click", () => {
+  viewMode = "table";
+  document.getElementById("view-table").classList.add("active");
+  document.getElementById("view-cards").classList.remove("active");
+  render();
+});
+document.getElementById("search-input").addEventListener("input", render);
+document.getElementById("filter-status").addEventListener("change", render);
+document.getElementById("filter-country").addEventListener("change", render);
+document.getElementById("filter-sector").addEventListener("change", render);
+document.getElementById("btn-print").addEventListener("click", () => window.print());
+document.getElementById("btn-csv").addEventListener("click", exportCsv);
+document.getElementById("m-close").addEventListener("click", () => document.getElementById("modal").classList.remove("open"));
+document.getElementById("modal").addEventListener("click", e => {
+  if (e.target.id === "modal") document.getElementById("modal").classList.remove("open");
+});
+
+applyLang();
+</script>
+</body>
+</html>
